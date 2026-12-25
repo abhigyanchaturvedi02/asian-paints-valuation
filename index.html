@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valuing Asian Paints · a DCF case study by Abhigyan Chaturvedi</title>
+  <meta name="description" content="A discounted cash flow and peer valuation of Asian Paints, built in Excel with Bigdata.com data. An educational exercise, not investment advice." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <a class="name" href="https://abhigyanchaturvedi.vercel.app">Abhigyan Chaturvedi</a>
+    <nav><a href="asian-paints-valuation.xlsx" download>Download the model (.xlsx)</a></nav>
+  </header>
+
+  <header class="intro">
+    <p class="kicker">Case study · December 2026</p>
+    <h1>Valuing Asian Paints</h1>
+    <p class="lead">I built a discounted cash flow model of India's largest paint company from five years of its accounts. On analysts' own forecasts, the cash the business is expected to make is worth about <strong>₹968 a share</strong>. The market price is <strong>₹2,470</strong>.</p>
+    <dl class="facts">
+      <div><dt>Company</dt><dd>Asian Paints Ltd., NSE: ASIANPAINT</dd></div>
+      <div><dt>Valued on</dt><dd>25 December 2026</dd></div>
+      <div><dt>Data</dt><dd><a href="https://bigdata.com">Bigdata.com</a></dd></div>
+      <div><dt>Built with</dt><dd>Excel, 498 live formulas</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <h2>Every method, against the share price</h2>
+    <figure class="ff">
+      <svg viewBox="0 0 560 250" role="img" aria-labelledby="ff-t ff-d"><title id="ff-t">Value per share by method</title><desc id="ff-d">DCF ranges sit between ₹707 and ₹1,674; peer multiples give ₹1,627 to ₹1,734; the share price is ₹2,470.</desc>
+<line class="grid" x1="8.0" x2="8.0" y1="8" y2="224"/><text x="8.0" y="240" text-anchor="start">₹500</text>
+<line class="grid" x1="116.8" x2="116.8" y1="8" y2="224"/><text x="116.8" y="240" text-anchor="middle">₹1,000</text>
+<line class="grid" x1="225.6" x2="225.6" y1="8" y2="224"/><text x="225.6" y="240" text-anchor="middle">₹1,500</text>
+<line class="grid" x1="334.4" x2="334.4" y1="8" y2="224"/><text x="334.4" y="240" text-anchor="middle">₹2,000</text>
+<line class="grid" x1="443.2" x2="443.2" y1="8" y2="224"/><text x="443.2" y="240" text-anchor="middle">₹2,500</text>
+<line class="grid" x1="552.0" x2="552.0" y1="8" y2="224"/><text x="552.0" y="240" text-anchor="end">₹3,000</text>
+<text class="lab" x="8" y="22">DCF, bear to bull case</text>
+<rect class="dcf" x="70.6" y="30" width="85.2" height="16"/>
+<text class="num" x="161.7" y="42">₹788 to ₹1,179</text>
+<text class="lab" x="8" y="74">DCF base, WACC ±1.5 points, g ±1 point</text>
+<rect class="dcf2" x="53.1" y="82" width="210.4" height="16"/>
+<text class="num" x="269.4" y="94">₹707 to ₹1,674</text>
+<text class="lab" x="8" y="126">Paint peers, P/E and EV/EBITDA</text>
+<rect class="mkt" x="253.3" y="134" width="23.2" height="16"/>
+<text class="num" x="282.4" y="146">₹1,627 to ₹1,734</text>
+<text class="lab" x="8" y="178">52-week share price range</text>
+<rect class="mkt" x="359.4" y="186" width="174.0" height="16"/>
+<text class="num" x="353.4" y="198" text-anchor="end">₹2,115 to ₹2,915</text>
+<line class="price" x1="436.7" x2="436.7" y1="8" y2="224"/>
+<text class="pricelab" x="430.7" y="126" text-anchor="end">Share price ₹2,470</text>
+</svg>
+      <figcaption>Value per share in rupees. Green bars come from my DCF; grey bars come from the market.</figcaption>
+    </figure>
+    <p>The gap is the finding. Even the highest value in my sensitivity table, ₹1,674 at a 9.4% discount rate and 6.5% long-run growth, is 32% below the price. Buyers today are paying for faster growth, for longer, than analysts forecast, or they accept a lower return than the 7.2% Indian government bond plus a premium for risk.</p>
+  </section>
+
+  <section>
+    <h2>How the model works</h2>
+    <ol class="steps">
+      <li><strong>Forecast revenue.</strong> FY27 to FY30 use the mean of 14 to 35 analysts' estimates. After that, growth slows in a straight line from 9% to 5.5% by FY36. The first half of FY27 grew 17.5%, close to the 17.6% the analysts expect for the full year.</li>
+      <li><strong>Turn revenue into cash.</strong> Operating profit is revenue × an 18.5% EBITDA margin, the middle of the 18% to 20% band management says it targets. Take off depreciation and tax, add depreciation back, and subtract what the company spends on plants and the extra stock and dealer credit that more sales need. What is left is free cash flow.</li>
+      <li><strong>Discount it.</strong> A rupee in 2036 is worth less than a rupee today. I discount each year at a 10.9% cost of capital: the 7.24% bond yield plus a 7% equity premium scaled by an adjusted beta of 0.53. Asian Paints has very little debt, so this is almost all cost of equity.</li>
+      <li><strong>Add the years after 2036.</strong> The terminal value assumes cash keeps growing at 5.5% a year for ever. It is 64% of the total, which is why the discount rate and the long-run growth rate matter more than any single year's forecast.</li>
+      <li><strong>Get to one share.</strong> Enterprise value of ₹89,292 crore, plus cash and investments, minus debt, minority interests and the dividends already paid this year, gives equity of ₹92,815 crore, or ₹968 for each of its 95.9 crore shares.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Which assumption moves the answer</h2>
+    <p>Value per share for the base case, as the discount rate (rows) and long-run growth (columns) change. The bold cell is the base case.</p>
+    <div class="scroll">
+      <table class="grid">
+        <thead><tr><th scope="col">WACC ↓ · g →</th><th scope="col">4.5%</th><th scope="col">5.0%</th><th scope="col">5.5%</th><th scope="col">6.0%</th><th scope="col">6.5%</th></tr></thead>
+        <tbody>
+<tr><th scope="row">9.4%</th><td>₹1,133</td><td>₹1,222</td><td>₹1,333</td><td>₹1,478</td><td>₹1,674</td></tr>
+<tr><th scope="row">9.9%</th><td>₹1,029</td><td>₹1,098</td><td>₹1,184</td><td>₹1,291</td><td>₹1,431</td></tr>
+<tr><th scope="row">10.4%</th><td>₹942</td><td>₹998</td><td>₹1,065</td><td>₹1,147</td><td>₹1,251</td></tr>
+<tr><th scope="row">10.9%</th><td>₹869</td><td>₹914</td><td class="base">₹968</td><td>₹1,032</td><td>₹1,112</td></tr>
+<tr><th scope="row">11.4%</th><td>₹807</td><td>₹844</td><td>₹888</td><td>₹939</td><td>₹1,002</td></tr>
+<tr><th scope="row">11.9%</th><td>₹754</td><td>₹785</td><td>₹820</td><td>₹862</td><td>₹912</td></tr>
+<tr><th scope="row">12.4%</th><td>₹707</td><td>₹733</td><td>₹763</td><td>₹797</td><td>₹838</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">The workbook also runs a bear case (consensus low, 17% margin, ₹788) and a bull case (consensus high, 20% margin, ₹1,179).</p>
+  </section>
+
+  <section>
+    <h2>Against other paint companies</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Company</th><th scope="col">P/E</th><th scope="col">EV / EBITDA</th><th scope="col">Return on equity</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Asian Paints</strong></td><td>48.9x</td><td>29.9x</td><td>22.7%</td></tr>
+          <tr><td>Berger Paints</td><td>40.4x</td><td>24.4x</td><td>18.0%</td></tr>
+          <tr><td>Indigo Paints</td><td>34.3x</td><td>19.8x</td><td>13.1%</td></tr>
+          <tr><td>Kansai Nerolac</td><td>23.6x</td><td>14.3x</td><td>9.1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Trailing twelve months, prices of 24 December 2026. At the peer median, Asian Paints would be worth ₹1,627 to ₹1,734 a share. It trades at a 42% premium on P/E, and it also earns a much higher return on its shareholders' money, which is the usual reason a market leader gets one.</p>
+  </section>
+
+  <section>
+    <h2>What this does and doesn't show</h2>
+    <ul class="plain">
+      <li>It shows how a valuation is built, and which assumptions decide the answer. It is an educational exercise, not investment advice, and it doesn't say whether to buy or sell the share.</li>
+      <li>The accounts come from a data provider and were not checked line by line against the annual report. Analysts' forecasts change often.</li>
+      <li>The equity premium, margin path, capital spending, working capital and long-run growth are my assumptions. Each one is labelled in the workbook with its reason.</li>
+      <li>Not modelled: separate forecasts for decorative, industrial, international and home décor, lease accounting, share-based pay and mid-year discounting.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul class="plain small">
+      <li>Financial statements, prices, beta, analyst consensus and peer multiples: <a href="https://bigdata.com">Bigdata.com</a>, Corporate Fundamentals data, read 25 Dec 2026.</li>
+      <li>FY26 audited and H1 FY27 results: <a href="https://app.bigdata.com/documents/14C235E928DD2DD8C93FD9D85972D497">Asian Paints results filing, 29 Oct 2026</a>.</li>
+      <li>18% to 20% margin band: <a href="https://app.bigdata.com/documents/35815A0B7A3BB138E2F3A5163E2AA738">Asian Paints Q2 FY26 earnings call, 12 Nov 2025</a>.</li>
+      <li>India 10-year bond yield of 7.236%: <a href="https://app.bigdata.com/documents/4BB40FCF994D95AAF938CD4609518889">BusinessLine, 20 Dec 2026</a>.</li>
+      <li>Competition from new entrants: <a href="https://app.bigdata.com/documents/7430EEEF0F7CAFF24EB0259464A45EA0">CEO interview on CNBC TV18, 30 Oct 2026</a>.</li>
+    </ul>
+    <p class="small muted">Bigdata.com documents open after signing in.</p>
+  </section>
+
+  <footer class="foot">Built by <a href="https://abhigyanchaturvedi.vercel.app">Abhigyan Chaturvedi</a>, Class 12 commerce student, Noida. <a href="asian-paints-valuation.xlsx" download>Download the model</a>.</footer>
+</div>
+</body>
+</html>
